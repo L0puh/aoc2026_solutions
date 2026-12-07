@@ -107,29 +107,6 @@ class Solution
 			std::cout << ans << "\n";
 		}
 
-		void solve_part2(void)
-		{
-			print_map();
-			for (const auto& k: map)
-			{
-				if (k.second.size() == 2) 
-					bfs_for_corner(k.first);
-			}
-			
-			int p = -1, ans = -1;
-			for (const auto& k: dist2corners)
-			{
-
-				int m = *std::max_element(k.second.begin(), k.second.end());
-				if (ans == -1 || p > m)
-				{
-					p = m;
-					ans = k.first;
-				}
-			}
-
-			std::cout << ans << "\n";
-		}
 };
 
 
