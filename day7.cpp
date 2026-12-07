@@ -97,19 +97,26 @@ class Solution
 
 		vec complete_instr(data instr)
 		{
-			//FIXME
 			if (instr.in_between)
 			{
 				std::string A = instr.A, B = instr.B;
 
 				if (!coord.count(A)) 
 				{
-					if (!other.count(A)) return {-1, -1};
+					if (!other.count(A)) 
+					{
+						std::cout << "something went wrong "<< A << " is not found\n";
+						return {-1, -1};
+					}
 					coord[A] = complete_instr(other[A]);
 				}
 				if (!coord.count(B)) 
 				{
-					if (!other.count(B)) return {-1, -1};
+					if (!other.count(B)) 
+					{
+						std::cout << "something went wrong "<< B << " is not found\n";
+						return {-1, -1};
+					}
 					coord[B] = complete_instr(other[B]);
 				}
 
@@ -133,12 +140,10 @@ class Solution
 			return {-1, -1};
 		}
 
-
-
 		void solve_part1(void)
 		{
 
-			std::string key = "SHOVEL"; //SHOVEL
+			std::string key = "SHOVEL";
 
 			if (!coord.count(key))
 			{
@@ -155,7 +160,7 @@ class Solution
 
 int main()
 {
-	std::fstream f("input/day7_example.txt");
+	std::fstream f("input/day7_input.txt");
 	if (!f.is_open()) return 1;
 
 	Solution sol;	
